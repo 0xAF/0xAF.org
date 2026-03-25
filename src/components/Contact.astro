@@ -1,0 +1,123 @@
+---
+const links = [
+  { icon: '&#9993;', label: 'Email', value: 'af@0xaf.org', href: 'mailto:af@0xaf.org', id: 'email-link' },
+  { icon: '&#128736;', label: 'GitHub', value: 'github.com/0xAF', href: 'https://github.com/0xAF' },
+  { icon: '&#128279;', label: 'LinkedIn', value: 'linkedin.com/in/stanislavlechev', href: 'https://linkedin.com/in/stanislavlechev' },
+  { icon: '&#128247;', label: 'Instagram', value: 'instagram.com/0xaf', href: 'https://instagram.com/0xaf' },
+  { icon: '&#128101;', label: 'Facebook', value: 'facebook.com/slechev', href: 'https://facebook.com/slechev' },
+  { icon: '&#128225;', label: 'Ham Radio', value: 'LZ2SLL', href: 'https://ham.0xaf.org' },
+];
+---
+
+<section id="contact">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-prompt">cat ~/contact.txt</div>
+      <h2 class="section-title">Contact</h2>
+      <button class="section-run-btn" onclick="window.terminalRun('cat ~/contact.txt')">cat ~/contact.txt</button>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="contact-terminal terminal">
+      <div class="terminal-bar">
+        <span class="win-title">contact.txt</span>
+        <div class="win-controls"><span class="win-btn">─</span><span class="win-btn">□</span><span class="win-btn win-close">×</span></div>
+      </div>
+      <div class="terminal-body">
+        <div class="contact-list">
+          {links.map(l => (
+            <a
+              href={l.href}
+              target={l.href.startsWith('mailto') ? undefined : '_blank'}
+              rel="noopener"
+              class="contact-item"
+              id={l.id || undefined}
+            >
+              <span class="contact-icon" set:html={l.icon} />
+              <span class="contact-label">{l.label}</span>
+              <span class="contact-value">{l.value}</span>
+              <span class="contact-arrow">&#8594;</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-terminal {
+    max-width: 700px;
+  }
+
+  .contact-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contact-item {
+    display: grid;
+    grid-template-columns: 2rem 90px 1fr 1.5rem;
+    gap: 0.8rem;
+    align-items: center;
+    padding: 0.7rem 0.5rem;
+    border-bottom: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--text);
+    transition: all var(--transition);
+    font-size: 0.85rem;
+  }
+  .contact-item:last-child {
+    border-bottom: none;
+  }
+  .contact-item:hover {
+    background: rgba(var(--accent-rgb), 0.04);
+    color: var(--accent);
+    text-shadow: none;
+  }
+  .contact-item:hover .contact-arrow {
+    transform: translateX(4px);
+    color: var(--accent);
+  }
+
+  .contact-icon {
+    font-size: 1.1rem;
+    text-align: center;
+  }
+  .contact-label {
+    color: var(--text-dim);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .contact-value {
+    color: var(--text-bright);
+  }
+  .contact-item:hover .contact-value {
+    color: var(--accent);
+  }
+  .contact-arrow {
+    color: var(--text-dim);
+    transition: transform var(--transition), color var(--transition);
+  }
+
+  @media (max-width: 480px) {
+    .contact-item {
+      grid-template-columns: 2rem 1fr 1.5rem;
+    }
+    .contact-label { display: none; }
+  }
+</style>
+
+<script>
+  // Obfuscate email
+  const emailLink = document.getElementById('email-link');
+  if (emailLink) {
+    const user = 'af';
+    const domain = '0xaf.org';
+    const addr = user + '@' + domain;
+    emailLink.setAttribute('href', 'mailto:' + addr);
+    const valueEl = emailLink.querySelector('.contact-value');
+    if (valueEl) valueEl.textContent = addr;
+  }
+</script>

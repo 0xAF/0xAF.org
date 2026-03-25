@@ -1,0 +1,803 @@
+---
+---
+
+<section class="dot-bg" id="terminal">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-prompt">terminal</div>
+      <h2 class="section-title">Interactive Shell</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="terminal term-widget" id="term-widget">
+      <div class="terminal-bar">
+        <span class="win-title">af@0xAF.org — bash</span>
+        <div class="win-controls"><span class="win-btn">─</span><span class="win-btn">□</span><span class="win-btn win-close">×</span></div>
+      </div>
+      <div class="term-output" id="term-output">
+        <div class="term-line">Welcome to 0xAF.org interactive terminal.</div>
+        <div class="term-line">Type <span style="color:var(--accent)">help</span> to see available commands.</div>
+        <div class="term-line">&nbsp;</div>
+      </div>
+      <div class="term-input-line">
+        <span class="term-prompt">af@0xAF.org:~$</span>
+        <input type="text" class="term-input" id="term-input" autocomplete="off" spellcheck="false" />
+      </div>
+    </div>
+
+    <div class="term-quick-btns" id="term-quick-btns">
+      <button class="section-run-btn" data-cmd="help">help</button>
+      <button class="section-run-btn" data-cmd="cat ~/about.txt">cat about.txt</button>
+      <button class="section-run-btn" data-cmd="cat ~/skills.txt">cat skills.txt</button>
+      <button class="section-run-btn" data-cmd="ls ~/projects/">ls projects/</button>
+      <button class="section-run-btn" data-cmd="ls ~/attic/">ls attic/</button>
+      <button class="section-run-btn" data-cmd="cat ~/ham/callsign.txt">ham callsign</button>
+      <button class="section-run-btn" data-cmd="cat ~/contact.txt">cat contact.txt</button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .term-widget {
+    max-height: 500px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .term-output {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem 1.2rem;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    min-height: 300px;
+    max-height: 400px;
+  }
+
+  .term-line {
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: var(--text);
+  }
+  .term-pre pre {
+    font-family: var(--font);
+    font-size: inherit;
+    line-height: 1.6;
+    margin: 0;
+    white-space: pre;
+  }
+
+  .term-line .cmd-echo {
+    color: var(--text-bright);
+  }
+  .term-line .prompt-echo {
+    color: var(--accent2);
+  }
+
+  .term-input-line {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.2rem;
+    border-top: 1px solid var(--border);
+    background: var(--bg-alt);
+  }
+  .term-prompt {
+    color: var(--accent2);
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+  .term-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-bright);
+    font-family: var(--font);
+    font-size: 0.85rem;
+    caret-color: var(--accent);
+  }
+
+  .term-quick-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  .term-quick-btns .section-run-btn {
+    margin-left: 0;
+    font-size: 0.75rem;
+    padding: 0.3rem 0.8rem;
+  }
+
+  @media (max-width: 768px) {
+    .term-output {
+      font-size: 0.75rem;
+      padding: 0.8rem;
+      min-height: 200px;
+      max-height: 300px;
+    }
+    .term-input-line {
+      padding: 0.5rem 0.8rem;
+    }
+    .term-prompt, .term-input {
+      font-size: 0.75rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .term-output {
+      font-size: 0.7rem;
+      min-height: 180px;
+      max-height: 250px;
+    }
+    .term-prompt, .term-input {
+      font-size: 0.7rem;
+    }
+    .term-quick-btns {
+      gap: 0.3rem;
+    }
+    .term-quick-btns .section-run-btn {
+      font-size: 0.65rem;
+      padding: 0.2rem 0.5rem;
+    }
+  }
+</style>
+
+<script>
+  // === Virtual Filesystem ===
+  const FS: Record<string, Record<string, string | Record<string, string>>> = {
+    '~': {
+      'about.txt':
+`Stanislav Lechev [0xAF]
+========================
+
+Full-Stack Web Developer, Linux application developer (CLI/TUI),
+Linux kernel developer, Embedded Linux developer,
+Microcontroller programmer, ARM Reverse Engineer (hobby),
+Home Automation enthusiast, Linux & Network Administrator,
+Network Designer.
+
+Based in Varna, Bulgaria.
+Amateur Radio Operator — Callsign: LZ2SLL
+
+Active contributor to OpenWebRX+ and the Bulgarian amateur
+radio community. Building WebSDR infrastructure, maintaining
+repeater databases, and developing tools for the ham community.`,
+
+      'skills.txt':
+`=== Systems & Low-Level ===
+  C (POSIX)          Linux Kernel Dev     Embedded Linux
+  ARM Assembly        Microcontrollers     Reverse Engineering
+
+=== Web Development ===
+  Perl / Mojolicious   VueJS                TypeScript
+  NodeJS               Bash scripting       HTML/CSS/JS
+  Cloudflare Workers
+
+=== Data & Infrastructure ===
+  SQL (SQLite/MySQL/PostgreSQL/Oracle)
+  Redis / Memcache     CouchDB              Docker / Podman
+  Proxmox              Network Design
+
+=== Tools & Environment ===
+  Git                  VIM / VSCode+VIM     KDE
+  Linux Desktop        NodeJS               FOSS advocate`,
+
+      'languages.txt':
+`Spoken Languages:
+  Bulgarian    ████████████████████  native
+  English      ████████████████░░░░  fluent
+  Russian      ████████░░░░░░░░░░░░  basic`,
+
+      'contact.txt':
+`=== Contact ===
+  Email      af@0xaf.org
+  GitHub     https://github.com/0xAF
+  LinkedIn   https://linkedin.com/in/stanislavlechev
+  Instagram  https://instagram.com/0xaf
+  Facebook   https://facebook.com/slechev
+  Ham Radio  LZ2SLL`,
+
+      '.secrets':
+`
+    _____
+   /     \\
+  | () () |    You found the secret!
+   \\  ^  /
+    |||||       There are no secrets here.
+    |||||       Just a hacker who loves open source,
+                amateur radio, and building things.
+
+  73 de LZ2SLL
+`,
+    },
+
+    '~/projects': {
+      'openwebrxplus-plugins.txt':
+`OpenWebRX+ Plugins
+  Plugins collection for OpenWebRX+ receiver and map pages.
+  Externally loadable JS plugins — update without modifying core.
+  Lang: JavaScript
+  URL:  https://github.com/0xAF/openwebrxplus-plugins`,
+
+      'bg-repeaters-admin.txt':
+`BG Repeaters Admin
+  Web UI to the Bulgarian Repeaters Database.
+  Frontend admin panel for managing repeater entries.
+  Lang: Vue
+  URL:  https://github.com/0xAF/bg-repeaters-admin`,
+
+      'bg-repeaters-worker.txt':
+`BG Repeaters Worker
+  Bulgarian Repeaters Database Worker using Cloudflare
+  infrastructure and D1 database.
+  Lang: TypeScript
+  URL:  https://github.com/0xAF/bg-repeaters-worker`,
+
+      'bg-repeaters-map.txt':
+`BG Repeaters Map
+  Interactive map of Bulgarian amateur radio VHF/UHF repeaters.
+  Maintained in collaboration with LZ2DMV.
+  Lang: JavaScript
+  URL:  https://github.com/0xAF/lz.free.bg`,
+
+      'openwebrx-telegram-bot.txt':
+`OWRX Telegram Bot
+  Telegram bot to report OpenWebRX MQTT events.
+  Monitors SDR activity and sends notifications.
+  Lang: TypeScript
+  URL:  https://github.com/0xAF/openwebrx-telegram-bot`,
+
+      'varna-radio.txt':
+`Varna Radio (WebSDR)
+  WebSDR portal for Varna, Bulgaria.
+  Aggregates multiple SDR receivers in the region.
+  Powered by OpenWebRX+ with custom plugins.
+  URL:  https://varna.radio`,
+
+      'openwebrxplus-deb-builder.txt':
+`OWRX+ Deb Builder
+  DEB packages builder for OpenWebRX+.
+  Automated build pipeline for Debian/Ubuntu packages.
+  Lang: Shell
+  URL:  https://github.com/0xAF/openwebrxplus-deb-builder`,
+
+      'openwebrxplus-docker-builder.txt':
+`OWRX+ Docker Builder
+  Docker image builder for OpenWebRX+.
+  Multi-arch container images with all codecs.
+  Lang: Shell
+  URL:  https://github.com/0xAF/openwebrxplus-docker-builder`,
+
+      'openwebrxplus-rpi-builder.txt':
+`OWRX+ RPi Builder
+  Tool used to create the OpenWebRX+ Raspberry Pi OS images.
+  Lang: Shell
+  URL:  https://github.com/0xAF/openwebrxplus-rpi-builder`,
+    },
+
+    '~/attic': {
+      '400plus.txt':
+`400plus
+  Canon 400D (Digital Rebel XTi) custom firmware.
+  Community firmware hack adding features to Canon EOS 400D.
+  Originally on Google Code.
+  Lang: C
+  URL:  https://github.com/0xAF/400plus`,
+
+      'beep.txt':
+`beep
+  Beep/tones from PC Speaker. Can play simple melodies.
+  Usage: ./beep Khz/msecs [Khz/msecs]
+  Two versions: kernel input system and TTY output.
+  Lang: C`,
+
+      'bin2hex.txt':
+`bin2hex
+  Simple binary to hex converter generating C header files (.h).
+  Lang: C`,
+
+      'dos2cp1251.txt':
+`dos2cp1251
+  Convert DOS Cyrillic to CP1251 and transcribe to Latin.
+  Very old script from 2000-2001.
+  Lang: Perl`,
+
+      'gtetrinet.txt':
+`gtetrinet
+  GTetrinet 0.7.11 Shadow Patch and custom theme.
+  Added shadow piece display to the Tetrinet client.
+  Lang: C`,
+
+      'iis-exploit.txt':
+`IIS-Exploit
+  Old exploit for Microsoft IIS 3/4/5.
+  CVE-2001-0333, MS01-026.
+  Historical — early 2000s security research.
+  Lang: Perl`,
+
+      'ikonboard-exploit.txt':
+`Ikonboard-Exploit
+  Old exploit for Ikonboard 2.1.7.
+  CVE-2001-0360.
+  Historical — early 2000s security research.
+  Lang: Perl`,
+
+      'look-smart.txt':
+`look-smart
+  FBI tracking simulation — a completely useless program
+  that makes you look like a hacker in movies.
+  Lang: Perl`,
+
+      'on-file-change.txt':
+`on-file-change
+  Execute a command when a file is changed.
+  Simple file watcher utility.
+  Lang: Perl`,
+
+      'pwldump.txt':
+`pwldump
+  Port to Linux of PWLDump for DOS.
+  Used in the dial-up days to extract credentials from
+  Windows .PWL password files found on shared drives.
+  Includes automated network scanning scripts.
+  Lang: C`,
+
+      'rss4admins.txt':
+`rss4admins
+  Daemon serving RSS feeds generated from log files.
+  Subscribe to your server logs via RSS reader.
+  Requires root. Use behind VPN or reverse proxy.
+  Lang: Perl`,
+
+      'tetrinetx.txt':
+`tetrinetx
+  TetrinetX 1.13.16 Server Patch.
+  Adds commands: /go, /ungo, /ready, /forcego.
+  Includes all Gentoo patches.
+  Lang: C`,
+
+      'x25scan.txt':
+`x25scan
+  X25 NUA (Network User Address) scanner.
+  Used to find servers in X25 networks (mostly VAX machines).
+  Historical — from the dial-up/SprintNet/SITA era.
+  Lang: C`,
+    },
+
+    '~/meshtastic': {
+      'meshgram-plus.txt':
+`MeshGram-Plus
+  Meshtastic Bot, BBS, Telegram Gateway, AI chat and much more.
+  A comprehensive bridge between Meshtastic mesh networks and Telegram.
+  Lang: Python
+  URL:  https://github.com/0xAF/meshgram-plus`,
+
+      'meshtastic-keygen.txt':
+`Meshtastic Keygen
+  Meshtastic Key Generator/search tool. Generate Private/Public
+  key pairs where the Public key starts/ends with your Base64 string.
+  Lang: C
+  URL:  https://github.com/0xAF/meshtastic_keygen`,
+
+      'mesh-varna-radio.txt':
+`Meshtastic Mesh Network — Varna
+  Building and maintaining a Meshtastic mesh network in the Varna region.
+  URL:  https://mesh.varna.radio`,
+    },
+
+    '~/ham': {
+      'callsign.txt':
+`+-----------------------------+
+|        L Z 2 S L L          |
++-----------------------------+
+|  Name:     Stanislav Lechev |
+|  Licensed: 13.09.2021       |
+|  QTH:      Varna, Bulgaria  |
+|  Grid:     KN33xf           |
++-----------------------------+`,
+
+      'websdr.txt':
+`WebSDR — Varna, Bulgaria
+  URL:      https://varna.radio
+  Portal aggregating multiple SDR receivers in the Varna region.
+  Software: OpenWebRX+ with custom plugins
+  Admin:    Stanislav Lechev [0xAF] / LZ2SLL`,
+
+      'plugins.txt':
+`OpenWebRX+ Plugins
+  JS Plugins for OWRX+ receiver and map pages.
+  Externally loaded — no core code modification needed.
+  Repo:    https://github.com/0xAF/openwebrxplus-plugins
+  Preview: https://0xaf.github.io/openwebrxplus-plugins/
+
+Also maintaining:
+  - Deb packages builder (openwebrxplus-deb-builder)
+  - Docker image builder (openwebrxplus-docker-builder)
+  - RPi image builder   (openwebrxplus-rpi-builder)
+  - BG Repeaters DB     (with LZ2DMV)
+  - Meshtastic mesh at  https://mesh.varna.radio`,
+    },
+  };
+
+  // === Terminal State ===
+  let cwd = '~';
+  const history: string[] = [];
+  let historyIdx = -1;
+
+  const output = document.getElementById('term-output')!;
+  const input = document.getElementById('term-input') as HTMLInputElement;
+  const promptPrefix = () => `af@0xAF.org:${cwd}$`;
+
+  // Resolve path relative to cwd
+  function resolvePath(p: string): string {
+    if (!p) return cwd;
+    if (p === '~' || p === '~/') return '~';
+    if (p.startsWith('~/')) return p.replace(/\/+$/, '');
+
+    let parts = cwd.split('/');
+    for (const seg of p.split('/')) {
+      if (seg === '' || seg === '.') continue;
+      if (seg === '..') { parts.pop(); if (parts.length === 0) parts = ['~']; }
+      else parts.push(seg);
+    }
+    return parts.join('/') || '~';
+  }
+
+  function getDir(path: string): Record<string, string | Record<string, string>> | null {
+    return FS[path] || null;
+  }
+
+  function getFile(path: string): string | null {
+    const lastSlash = path.lastIndexOf('/');
+    const dirPath = lastSlash > 0 ? path.substring(0, lastSlash) : '~';
+    const fileName = path.substring(lastSlash + 1);
+    const dir = getDir(dirPath);
+    if (!dir) return null;
+    const entry = dir[fileName];
+    if (typeof entry === 'string') return entry;
+    return null;
+  }
+
+  function listDir(path: string, showHidden = false): string[] {
+    const dir = getDir(path);
+    if (!dir) return [];
+    let entries = Object.keys(dir);
+    if (!showHidden) entries = entries.filter(e => !e.startsWith('.'));
+    return entries.sort();
+  }
+
+  function isDir(path: string): boolean {
+    return FS[path] !== undefined;
+  }
+
+  function isFile(path: string): boolean {
+    return getFile(path) !== null;
+  }
+
+  // Find file: try directly, then with .txt
+  function findFile(arg: string): string | null {
+    const resolved = resolvePath(arg);
+    if (isFile(resolved)) return resolved;
+    if (isFile(resolved + '.txt')) return resolved + '.txt';
+    // try relative in cwd
+    const inCwd = cwd + '/' + arg;
+    if (isFile(inCwd)) return inCwd;
+    if (isFile(inCwd + '.txt')) return inCwd + '.txt';
+    return null;
+  }
+
+  // === Commands ===
+  const commands: Record<string, (args: string[]) => string> = {
+    help: () =>
+`Available commands:
+  ls [path]        List directory contents
+  cat <file>       Display file contents
+  cd <path>        Change directory
+  pwd              Print working directory
+  whoami           Print current user
+  uname [-a]       Print system information
+  echo <text>      Display text
+  date             Print current date
+  clear            Clear terminal
+  history          Show command history
+  tree [path]      Show directory tree
+  help             Show this help
+
+Directories: ~/ ~/projects/ ~/attic/ ~/ham/
+Try: cat ~/about.txt or ls ~/projects/`,
+
+    ls: (args) => {
+      let path = cwd;
+      let showAll = false;
+      let longFormat = false;
+      for (const a of args) {
+        if (a === '-a' || a === '-la' || a === '-al') showAll = true;
+        if (a === '-l' || a === '-la' || a === '-al') longFormat = true;
+        if (!a.startsWith('-')) path = resolvePath(a);
+      }
+      if (!isDir(path)) return `ls: cannot access '${args.find(a => !a.startsWith('-')) || path}': No such directory`;
+      const entries = listDir(path, showAll);
+      // Check which entries are dirs
+      if (longFormat) {
+        const lines = entries.map(e => {
+          const fullPath = path + '/' + e;
+          const d = isDir(fullPath);
+          const perm = d ? 'drwxr-xr-x' : '-rw-r--r--';
+          const size = d ? '4096' : (getFile(fullPath)?.length || 0).toString().padStart(4);
+          return `${perm}  af af  ${size}  ${e}${d ? '/' : ''}`;
+        });
+        return lines.join('\n');
+      }
+      return entries.map(e => {
+        const fullPath = path + '/' + e;
+        return isDir(fullPath) ? e + '/' : e;
+      }).join('  ');
+    },
+
+    cat: (args) => {
+      if (args.length === 0) return 'cat: missing operand';
+      const filePath = findFile(args[0]);
+      if (!filePath) {
+        // Check if it's a directory
+        const resolved = resolvePath(args[0]);
+        if (isDir(resolved)) return `cat: ${args[0]}: Is a directory`;
+        return `cat: ${args[0]}: No such file`;
+      }
+      return getFile(filePath) || '';
+    },
+
+    cd: (args) => {
+      const target = args[0] || '~';
+      const resolved = resolvePath(target);
+      if (!isDir(resolved)) return `cd: ${target}: No such directory`;
+      cwd = resolved;
+      updatePrompt();
+      return '';
+    },
+
+    pwd: () => cwd.replace('~', '/home/af'),
+
+    whoami: () => 'af',
+
+    uname: (args) => {
+      if (args.includes('-a'))
+        return 'Linux 0xAF.org 6.x-cyber #1 SMP x86_64 GNU/Linux';
+      return 'Linux';
+    },
+
+    echo: (args) => args.join(' '),
+
+    date: () => new Date().toString(),
+
+    clear: () => { output.innerHTML = ''; return ''; },
+
+    history: () => history.map((h, i) => `  ${(i + 1).toString().padStart(3)}  ${h}`).join('\n'),
+
+    tree: (args) => {
+      const path = args[0] ? resolvePath(args[0]) : cwd;
+      if (!isDir(path)) return `tree: ${args[0] || path}: No such directory`;
+      const lines = [path.split('/').pop() || path];
+      const entries = listDir(path, false);
+      entries.forEach((e, i) => {
+        const isLast = i === entries.length - 1;
+        const prefix = isLast ? '└── ' : '├── ';
+        const fullPath = path + '/' + e;
+        if (isDir(fullPath)) {
+          lines.push(prefix + e + '/');
+          const subEntries = listDir(fullPath, false);
+          subEntries.forEach((se, si) => {
+            const subPrefix = (isLast ? '    ' : '│   ') + (si === subEntries.length - 1 ? '└── ' : '├── ');
+            lines.push(subPrefix + se);
+          });
+        } else {
+          lines.push(prefix + e);
+        }
+      });
+      return lines.join('\n');
+    },
+  };
+
+  // Dynamic sub-dirs
+  ['~/projects', '~/attic', '~/meshtastic', '~/ham'].forEach(d => {
+    const parent = d.substring(0, d.lastIndexOf('/'));
+    const name = d.substring(d.lastIndexOf('/') + 1);
+    if (FS[parent]) {
+      (FS[parent] as any)[name] = '{DIR}';
+    }
+  });
+
+  function updatePrompt() {
+    document.querySelector('.term-prompt')!.textContent = promptPrefix();
+  }
+
+  function appendLine(html: string) {
+    const div = document.createElement('div');
+    div.className = 'term-line';
+    div.innerHTML = html || '&nbsp;';
+    output.appendChild(div);
+    output.scrollTop = output.scrollHeight;
+  }
+
+  function execCommand(cmdStr: string) {
+    const trimmed = cmdStr.trim();
+    if (!trimmed) return;
+
+    history.push(trimmed);
+    historyIdx = history.length;
+
+    // Blank line before prompt for visual separation
+    appendLine('');
+
+    // Echo command
+    appendLine(`<span class="prompt-echo">${promptPrefix()}</span> <span class="cmd-echo">${escapeHtml(trimmed)}</span>`);
+
+    const parts = trimmed.split(/\s+/);
+    const cmd = parts[0];
+    const args = parts.slice(1);
+
+    const handler = commands[cmd];
+    if (handler) {
+      const result = handler(args);
+      if (result) {
+        if (result.includes('\n')) {
+          const div = document.createElement('div');
+          div.className = 'term-line term-pre';
+          const pre = document.createElement('pre');
+          pre.textContent = result;
+          div.appendChild(pre);
+          output.appendChild(div);
+          output.scrollTop = output.scrollHeight;
+        } else {
+          appendLine(escapeHtml(result));
+        }
+      }
+    } else {
+      appendLine(`<span style="color:var(--accent2)">${escapeHtml(cmd)}: command not found. Type 'help' for available commands.</span>`);
+    }
+  }
+
+  function escapeHtml(s: string): string {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  // Input handling
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      execCommand(input.value);
+      input.value = '';
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (historyIdx > 0) {
+        historyIdx--;
+        input.value = history[historyIdx];
+      }
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (historyIdx < history.length - 1) {
+        historyIdx++;
+        input.value = history[historyIdx];
+      } else {
+        historyIdx = history.length;
+        input.value = '';
+      }
+    } else if (e.key === 'l' && e.ctrlKey) {
+      e.preventDefault();
+      commands.clear([]);
+    } else if (e.key === 'Tab') {
+      e.preventDefault();
+      handleTab();
+    }
+  });
+
+  // Tab completion
+  function handleTab() {
+    const line = input.value;
+    const parts = line.split(/\s+/);
+    const isFirstWord = parts.length <= 1;
+    const partial = parts[parts.length - 1] || '';
+
+    if (isFirstWord) {
+      // Complete command names
+      const matches = Object.keys(commands).filter(c => c.startsWith(partial));
+      if (matches.length === 1) {
+        input.value = matches[0] + ' ';
+      } else if (matches.length > 1) {
+        appendLine('');
+        appendLine(`<span class="prompt-echo">${promptPrefix()}</span> <span class="cmd-echo">${escapeHtml(line)}</span>`);
+        appendLine(matches.join('  '));
+        // Fill common prefix
+        const common = commonPrefix(matches);
+        if (common.length > partial.length) {
+          input.value = common;
+        }
+      }
+      return;
+    }
+
+    // Complete file/dir paths
+    let pathPart = partial;
+    let dirPath: string;
+    let namePrefix: string;
+
+    if (pathPart.includes('/')) {
+      const lastSlash = pathPart.lastIndexOf('/');
+      const dirRaw = pathPart.substring(0, lastSlash) || (pathPart.startsWith('~') ? '~' : '.');
+      dirPath = resolvePath(dirRaw);
+      namePrefix = pathPart.substring(lastSlash + 1);
+    } else {
+      dirPath = cwd;
+      namePrefix = pathPart;
+    }
+
+    if (!isDir(dirPath)) return;
+
+    const entries = listDir(dirPath, pathPart.startsWith('.'));
+    const matches = entries.filter(e => e.startsWith(namePrefix));
+
+    // Also match dirs as subdirectories
+    const completions = matches.map(m => {
+      const fullPath = dirPath + '/' + m;
+      return m + (isDir(fullPath) ? '/' : '');
+    });
+
+    if (completions.length === 0) return;
+
+    // Rebuild the prefix (everything before the filename being completed)
+    const prefix = parts.slice(0, -1).join(' ') + ' ';
+    const pathPrefix = pathPart.includes('/')
+      ? pathPart.substring(0, pathPart.lastIndexOf('/') + 1)
+      : '';
+
+    if (completions.length === 1) {
+      input.value = prefix + pathPrefix + completions[0];
+    } else {
+      appendLine('');
+      appendLine(`<span class="prompt-echo">${promptPrefix()}</span> <span class="cmd-echo">${escapeHtml(line)}</span>`);
+      appendLine(completions.join('  '));
+      const common = commonPrefix(completions);
+      if (common.length > namePrefix.length) {
+        input.value = prefix + pathPrefix + common;
+      }
+    }
+  }
+
+  function commonPrefix(strs: string[]): string {
+    if (strs.length === 0) return '';
+    let pre = strs[0];
+    for (let i = 1; i < strs.length; i++) {
+      while (!strs[i].startsWith(pre)) {
+        pre = pre.slice(0, -1);
+        if (!pre) return '';
+      }
+    }
+    return pre;
+  }
+
+  // Focus input on terminal click
+  document.getElementById('term-widget')!.addEventListener('click', () => {
+    input.focus();
+  });
+
+  // Quick run buttons
+  document.querySelectorAll('[data-cmd]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cmd = (btn as HTMLElement).dataset.cmd!;
+      input.value = cmd;
+      execCommand(cmd);
+      input.value = '';
+      input.focus();
+      // Scroll terminal into view
+      document.getElementById('term-widget')!.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+
+  // Global function for other sections to call
+  (window as any).terminalRun = (cmd: string) => {
+    execCommand(cmd);
+    input.value = '';
+    document.getElementById('term-widget')!.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    input.focus();
+  };
+</script>

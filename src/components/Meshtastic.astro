@@ -1,0 +1,107 @@
+---
+---
+
+<section class="dot-bg" id="meshtastic">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-prompt">meshtastic</div>
+      <h2 class="section-title">Meshtastic & Mesh Networking</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="mesh-layout">
+      <div class="mesh-intro terminal">
+        <div class="terminal-bar">
+          <span class="win-title">mesh.varna.radio</span>
+          <div class="win-controls"><span class="win-btn">─</span><span class="win-btn">□</span><span class="win-btn win-close">×</span></div>
+        </div>
+        <div class="terminal-body">
+          <p>Building and maintaining a Meshtastic mesh network in the Varna region.
+          Developing tools and bots to bridge mesh networks with Telegram and other services.</p>
+          <div class="mesh-link">
+            <a href="https://mesh.varna.radio" target="_blank" class="btn">mesh.varna.radio</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mesh-projects grid-2">
+        <a href="https://github.com/0xAF/meshgram-plus" target="_blank" rel="noopener" class="mesh-card terminal">
+          <div class="terminal-bar">
+            <span class="win-title">Python</span>
+            <div class="win-controls"><span class="win-btn">─</span><span class="win-btn">□</span><span class="win-btn win-close">×</span></div>
+          </div>
+          <div class="terminal-body">
+            <h3 class="mesh-card-title">MeshGram-Plus</h3>
+            <p class="mesh-card-desc">Meshtastic Bot, BBS, Telegram Gateway, AI chat and much more.
+            A comprehensive bridge between Meshtastic mesh networks and Telegram.</p>
+            <div class="mesh-tags">
+              <span class="tag tag-accent2">Python</span>
+              <span class="tag tag-accent">Meshtastic</span>
+              <span class="tag tag-accent3">Telegram</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://github.com/0xAF/meshtastic_keygen" target="_blank" rel="noopener" class="mesh-card terminal">
+          <div class="terminal-bar">
+            <span class="win-title">C</span>
+            <div class="win-controls"><span class="win-btn">─</span><span class="win-btn">□</span><span class="win-btn win-close">×</span></div>
+          </div>
+          <div class="terminal-body">
+            <h3 class="mesh-card-title">Meshtastic Keygen</h3>
+            <p class="mesh-card-desc">Meshtastic Key Generator/search tool.
+            Generate Private/Public key pairs where the Public key starts or ends with your custom Base64 string.</p>
+            <div class="mesh-tags">
+              <span class="tag tag-accent2">C</span>
+              <span class="tag tag-accent">Meshtastic</span>
+              <span class="tag tag-accent3">Crypto</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .mesh-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .mesh-intro p {
+    font-size: 0.9rem;
+    margin-bottom: 1.2rem;
+  }
+  .mesh-link {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .mesh-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+  }
+  .mesh-card:hover {
+    transform: translateY(-3px);
+    text-shadow: none;
+  }
+  .mesh-card-title {
+    font-size: 1rem;
+    color: var(--text-bright);
+    margin-bottom: 0.5rem;
+  }
+  .mesh-card-desc {
+    font-size: 0.8rem;
+    color: var(--text);
+    margin-bottom: 0.8rem;
+    line-height: 1.5;
+  }
+  .mesh-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+</style>

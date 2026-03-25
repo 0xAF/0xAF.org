@@ -1,0 +1,154 @@
+---
+---
+
+<section class="dot-bg" id="about">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-prompt">whoami</div>
+      <h2 class="section-title">About Me</h2>
+      <button class="section-run-btn" onclick="window.terminalRun('cat ~/about.txt')">cat ~/about.txt</button>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="terminal">
+      <div class="terminal-bar">
+        <span class="win-title">about.txt</span>
+        <div class="win-controls"><span class="win-btn">─</span><span class="win-btn">□</span><span class="win-btn win-close">×</span></div>
+      </div>
+      <div class="terminal-body">
+        <div class="about-grid">
+          <div class="about-left">
+            <img
+              src="https://www.gravatar.com/avatar/c35e3b82e0f0a8dba57a50120e81512a?s=200"
+              alt="Stanislav Lechev"
+              class="about-avatar"
+              width="150"
+              height="150"
+            />
+            <div class="about-handle">[0xAF]</div>
+            <div class="about-callsign">LZ2SLL</div>
+            <div class="about-location">Varna, Bulgaria</div>
+          </div>
+          <div class="about-right">
+            <p>
+              Full-Stack Web Developer with deep experience in Linux systems programming,
+              kernel development, and embedded systems. Passionate about low-level hacking,
+              ARM reverse engineering, and building tools that make life easier.
+            </p>
+            <p>
+              Active contributor to the <a href="https://github.com/luarvique/openwebrx" target="_blank">OpenWebRX+</a> project
+              and the Bulgarian amateur radio community. Building and maintaining WebSDR
+              infrastructure, repeater databases, and open-source tools for the ham community.
+            </p>
+            <p>
+              Linux administrator and network designer by trade, open-source advocate by heart.
+              When not coding, probably monitoring radio frequencies or tinkering with microcontrollers.
+            </p>
+
+            <div class="about-languages">
+              <h4>Languages</h4>
+              <div class="lang-item">
+                <span class="lang-name">Bulgarian</span>
+                <div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div>
+                <span class="lang-level">native</span>
+              </div>
+              <div class="lang-item">
+                <span class="lang-name">English</span>
+                <div class="lang-bar"><div class="lang-fill" style="width:80%"></div></div>
+                <span class="lang-level">fluent</span>
+              </div>
+              <div class="lang-item">
+                <span class="lang-name">Russian</span>
+                <div class="lang-bar"><div class="lang-fill" style="width:40%"></div></div>
+                <span class="lang-level">basic</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .about-left {
+    text-align: center;
+  }
+  .about-avatar {
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.2);
+    margin-bottom: 1rem;
+  }
+  .about-handle {
+    color: var(--accent);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .about-callsign {
+    color: var(--accent3);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    margin-bottom: 0.3rem;
+  }
+  .about-location {
+    color: var(--text-dim);
+    font-size: 0.8rem;
+  }
+
+  .about-right p {
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+  }
+
+  .about-languages {
+    margin-top: 1.5rem;
+  }
+  .about-languages h4 {
+    font-size: 0.85rem;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .lang-item {
+    display: grid;
+    grid-template-columns: 80px 1fr 60px;
+    gap: 0.8rem;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    font-size: 0.8rem;
+  }
+  .lang-name { color: var(--text-bright); }
+  .lang-bar {
+    height: 4px;
+    background: var(--bg-alt);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .lang-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--accent), var(--accent3));
+    border-radius: 2px;
+  }
+  .lang-level {
+    color: var(--text-dim);
+    text-align: right;
+  }
+
+  @media (max-width: 768px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+    .about-left { margin-bottom: 1rem; }
+  }
+</style>

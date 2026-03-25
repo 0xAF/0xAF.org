@@ -1,0 +1,70 @@
+---
+const skillGroups = [
+  {
+    title: 'Systems & Low-Level',
+    color: 'accent',
+    skills: ['C (POSIX)', 'Linux Kernel', 'Embedded Linux', 'ARM Assembly', 'Microcontrollers', 'Reverse Engineering'],
+  },
+  {
+    title: 'Web Development',
+    color: 'accent3',
+    skills: ['Perl / Mojolicious', 'VueJS', 'TypeScript', 'NodeJS', 'Bash', 'HTML/CSS/JS', 'Cloudflare Workers'],
+  },
+  {
+    title: 'Data & Infra',
+    color: 'accent2',
+    skills: ['SQL (SQLite/MySQL/PG/Oracle)', 'Redis / Memcache', 'CouchDB', 'Docker / Podman', 'Proxmox', 'Network Design'],
+  },
+  {
+    title: 'Tools & Environment',
+    color: 'accent',
+    skills: ['Git', 'VIM / VSCode+VIM', 'KDE', 'Linux Desktop', 'NodeJS', 'FOSS'],
+  },
+];
+---
+
+<section id="skills">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-prompt">cat ~/.skills</div>
+      <h2 class="section-title">Skills</h2>
+      <button class="section-run-btn" onclick="window.terminalRun('cat ~/skills.txt')">cat ~/skills.txt</button>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="skills-grid">
+      {skillGroups.map(group => (
+        <div class="skill-group terminal">
+          <div class="terminal-bar">
+            <span class="win-title">{group.title}</span>
+            <div class="win-controls"><span class="win-btn">─</span><span class="win-btn">□</span><span class="win-btn win-close">×</span></div>
+          </div>
+          <div class="terminal-body">
+            <div class="skill-tags">
+              {group.skills.map(skill => (
+                <span class={`tag tag-${group.color}`}>{skill}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .skill-tags .tag {
+    font-size: 0.78rem;
+    padding: 0.25em 0.65em;
+  }
+</style>

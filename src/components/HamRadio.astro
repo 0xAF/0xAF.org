@@ -1,0 +1,147 @@
+---
+---
+
+<section class="dot-bg" id="ham">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-prompt">cat ~/ham/callsign.txt</div>
+      <h2 class="section-title">Ham Radio</h2>
+      <button class="section-run-btn" onclick="window.terminalRun('cat ~/ham/callsign.txt')">cat callsign.txt</button>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="ham-layout">
+      <div class="ham-callsign-card terminal">
+        <div class="terminal-bar">
+          <span class="win-title">callsign.txt</span>
+          <div class="win-controls"><span class="win-btn">─</span><span class="win-btn">□</span><span class="win-btn win-close">×</span></div>
+        </div>
+        <div class="terminal-body ham-callsign-body">
+          <div class="ham-callsign">LZ2SLL</div>
+          <div class="ham-meta">Stanislav Lechev</div>
+          <div class="ham-meta">Licensed: 13.09.2021</div>
+          <div class="ham-meta">QTH: Varna, Bulgaria</div>
+        </div>
+      </div>
+
+      <div class="ham-info">
+        <div class="ham-block terminal">
+          <div class="terminal-bar">
+            <span class="win-title">websdr.txt</span>
+            <div class="win-controls"><span class="win-btn">─</span><span class="win-btn">□</span><span class="win-btn win-close">×</span></div>
+          </div>
+          <div class="terminal-body">
+            <h3 class="ham-block-title">WebSDR — Varna</h3>
+            <p>Administering <a href="https://varna.radio" target="_blank">varna.radio</a> — a WebSDR portal
+            aggregating multiple SDR receivers in the Varna region.
+            Powered by <a href="https://github.com/luarvique/openwebrx" target="_blank">OpenWebRX+</a> with custom plugins.</p>
+            <div class="ham-tags">
+              <span class="tag tag-accent3">OpenWebRX+</span>
+              <span class="tag tag-accent3">Docker</span>
+              <span class="tag tag-accent">WebSDR</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ham-block terminal">
+          <div class="terminal-bar">
+            <span class="win-title">contributions.txt</span>
+            <div class="win-controls"><span class="win-btn">─</span><span class="win-btn">□</span><span class="win-btn win-close">×</span></div>
+          </div>
+          <div class="terminal-body">
+            <h3 class="ham-block-title">Contributions</h3>
+            <ul class="ham-list">
+              <li>OpenWebRX+ JS Plugins — <a href="https://github.com/0xAF/openwebrxplus-plugins" target="_blank">github</a></li>
+              <li>BG Repeaters Database & Map — with LZ2DMV — <a href="https://github.com/0xAF/lz.free.bg" target="_blank">github</a></li>
+              <li>OWRX+ Builders — <a href="https://github.com/0xAF/openwebrxplus-deb-builder" target="_blank">deb</a> · <a href="https://github.com/0xAF/openwebrxplus-docker-builder" target="_blank">docker</a> · <a href="https://github.com/0xAF/openwebrxplus-rpi-builder" target="_blank">rpi</a></li>
+              <li>Meshtastic mesh network — <a href="https://mesh.varna.radio" target="_blank">mesh.varna.radio</a> (see <a href="#meshtastic">Meshtastic section</a>)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ham-links">
+      <a href="https://varna.radio" target="_blank" class="btn">varna.radio</a>
+      <a href="https://ham.0xaf.org" target="_blank" class="btn btn-secondary">ham.0xaf.org</a>
+      <a href="https://mesh.varna.radio" target="_blank" class="btn btn-secondary">mesh.varna.radio</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ham-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .ham-callsign-body {
+    text-align: center;
+    padding: 2rem 1.5rem;
+  }
+  .ham-callsign {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-shadow: 0 0 20px rgba(var(--accent-rgb), 0.5), 0 0 40px rgba(var(--accent-rgb), 0.2);
+    margin-bottom: 1rem;
+  }
+  .ham-meta {
+    color: var(--text-dim);
+    font-size: 0.8rem;
+    line-height: 1.8;
+  }
+
+  .ham-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .ham-block-title {
+    font-size: 1rem;
+    color: var(--accent3);
+    margin-bottom: 0.7rem;
+  }
+  .ham-block p {
+    font-size: 0.85rem;
+    margin-bottom: 0.8rem;
+  }
+  .ham-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .ham-list {
+    list-style: none;
+    padding: 0;
+  }
+  .ham-list li {
+    font-size: 0.85rem;
+    padding: 0.3rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .ham-list li:last-child {
+    border-bottom: none;
+  }
+  .ham-list li::before {
+    content: '> ';
+    color: var(--accent);
+  }
+
+  .ham-links {
+    margin-top: 2rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 768px) {
+    .ham-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

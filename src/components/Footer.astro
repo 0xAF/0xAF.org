@@ -1,0 +1,99 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <span class="footer-copy">&copy; {year} Stanislav Lechev</span>
+        <span class="footer-sep">&middot;</span>
+        <span class="footer-handle">[0xAF]</span>
+        <span class="footer-sep">&middot;</span>
+        <span class="footer-callsign">LZ2SLL</span>
+      </div>
+      <div class="footer-right">
+        Built with <a href="https://astro.build" target="_blank">Astro</a>
+      </div>
+    </div>
+  </div>
+  <button class="scroll-top" id="scroll-top" aria-label="Scroll to top" title="Back to top">&#8593;</button>
+</footer>
+
+<style>
+  .footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 999;
+    border-top: 1px solid var(--border);
+    padding: 0.6rem 0;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    background: rgba(5, 5, 16, 0.8);
+    backdrop-filter: blur(10px);
+  }
+  :global([data-theme="light"]) .footer {
+    background: rgba(240, 240, 250, 0.8);
+  }
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-left {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .footer-handle { color: var(--accent); }
+  .footer-callsign { color: var(--accent3); letter-spacing: 0.1em; }
+  .footer-sep { color: var(--border-bright); }
+  .footer-right a {
+    color: var(--accent);
+  }
+  .scroll-top {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all var(--transition);
+    line-height: 1;
+  }
+  .scroll-top:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(var(--accent-rgb), 0.1);
+  }
+
+  @media (max-width: 768px) {
+    .footer-inner {
+      justify-content: center;
+      text-align: center;
+    }
+    .footer-left {
+      justify-content: center;
+    }
+  }
+</style>
+
+<script>
+  document.getElementById('scroll-top')!.addEventListener('click', () => {
+    document.getElementById('hero')?.scrollIntoView({ behavior: 'smooth' });
+  });
+</script>

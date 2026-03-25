@@ -1,0 +1,211 @@
+---
+const projects = [
+  {
+    name: 'OpenWebRX+ Plugins',
+    desc: 'Plugins collection for OpenWebRX+ receiver and map pages. Externally loadable JS plugins.',
+    lang: 'JavaScript',
+    url: 'https://github.com/0xAF/openwebrxplus-plugins',
+    color: 'accent',
+  },
+  {
+    name: 'BG Repeaters Admin',
+    desc: 'Web UI to the Bulgarian Repeaters Database. Frontend admin panel for managing repeater entries.',
+    lang: 'Vue',
+    url: 'https://github.com/0xAF/bg-repeaters-admin',
+    color: 'accent3',
+  },
+  {
+    name: 'BG Repeaters Worker',
+    desc: 'Bulgarian Repeaters Database Worker using Cloudflare infrastructure and D1 database.',
+    lang: 'TypeScript',
+    url: 'https://github.com/0xAF/bg-repeaters-worker',
+    color: 'accent3',
+  },
+  {
+    name: 'BG Repeaters Map',
+    desc: 'Interactive map of Bulgarian amateur radio VHF/UHF repeaters. Maintained with LZ2DMV.',
+    lang: 'JavaScript',
+    url: 'https://github.com/0xAF/lz.free.bg',
+    color: 'accent',
+  },
+  {
+    name: 'OWRX Telegram Bot',
+    desc: 'Telegram bot to report OpenWebRX MQTT events. Monitors SDR activity and sends notifications.',
+    lang: 'TypeScript',
+    url: 'https://github.com/0xAF/openwebrx-telegram-bot',
+    color: 'accent3',
+  },
+  {
+    name: 'Varna Radio',
+    desc: 'WebSDR portal for Varna, Bulgaria. Aggregates multiple SDR receivers running OpenWebRX+ with custom plugins.',
+    lang: 'WebSDR',
+    url: 'https://varna.radio',
+    color: 'accent',
+  },
+  {
+    name: 'OWRX+ Deb Builder',
+    desc: 'DEB packages builder for OpenWebRX+. Automated build pipeline for Debian/Ubuntu.',
+    lang: 'Shell',
+    url: 'https://github.com/0xAF/openwebrxplus-deb-builder',
+    color: 'accent2',
+  },
+  {
+    name: 'OWRX+ Docker Builder',
+    desc: 'Docker image builder for OpenWebRX+. Multi-arch container images with all codecs.',
+    lang: 'Shell',
+    url: 'https://github.com/0xAF/openwebrxplus-docker-builder',
+    color: 'accent2',
+  },
+  {
+    name: 'OWRX+ RPi Builder',
+    desc: 'Tool used to create the OpenWebRX+ Raspberry Pi OS images.',
+    lang: 'Shell',
+    url: 'https://github.com/0xAF/openwebrxplus-rpi-builder',
+    color: 'accent2',
+  },
+];
+
+const attic = [
+  { name: '400plus', desc: 'Canon 400D custom firmware hack', lang: 'C', url: 'https://github.com/0xAF/400plus' },
+  { name: 'beep', desc: 'PC Speaker tones and melodies', lang: 'C', url: '' },
+  { name: 'bin2hex', desc: 'Binary to hex C header converter', lang: 'C', url: '' },
+  { name: 'dos2cp1251', desc: 'DOS Cyrillic to CP1251 converter', lang: 'Perl', url: '' },
+  { name: 'gtetrinet', desc: 'GTetrinet shadow patch & theme', lang: 'C', url: '' },
+  { name: 'IIS-Exploit', desc: 'Old IIS 3/4/5 exploit (CVE-2001-0333)', lang: 'Perl', url: '' },
+  { name: 'Ikonboard-Exploit', desc: 'Ikonboard 2.1.7 exploit (CVE-2001-0360)', lang: 'Perl', url: '' },
+  { name: 'look-smart', desc: 'FBI tracking simulation — look like a hacker', lang: 'Perl', url: '' },
+  { name: 'on-file-change', desc: 'Execute command when a file changes', lang: 'Perl', url: '' },
+  { name: 'pwldump', desc: 'PWL password dumper (Linux port)', lang: 'C', url: '' },
+  { name: 'rss4admins', desc: 'RSS feed generator from log files', lang: 'Perl', url: '' },
+  { name: 'tetrinetx', desc: 'TetrinetX server patch with custom commands', lang: 'C', url: '' },
+  { name: 'x25scan', desc: 'X25 NUA network scanner', lang: 'C', url: '' },
+];
+---
+
+<section id="projects">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-prompt">ls ~/projects/</div>
+      <h2 class="section-title">Projects</h2>
+      <button class="section-run-btn" onclick="window.terminalRun('ls ~/projects/')">ls ~/projects/</button>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="grid-3">
+      {projects.map(p => (
+        <a href={p.url} target="_blank" rel="noopener" class="project-card terminal">
+          <div class="terminal-bar">
+            <span class="win-title">{p.lang}</span>
+            <div class="win-controls"><span class="win-btn">─</span><span class="win-btn">□</span><span class="win-btn win-close">×</span></div>
+          </div>
+          <div class="terminal-body">
+            <h3 class="project-name">{p.name}</h3>
+            <p class="project-desc">{p.desc}</p>
+            <span class={`tag tag-${p.color}`}>{p.lang}</span>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <!-- Attic -->
+    <div class="attic-section">
+      <div class="attic-header">
+        <span class="section-prompt" style="margin-bottom:0">ls ~/attic/</span>
+        <span class="attic-label">The Attic — archived projects from the early 2000s</span>
+      </div>
+      <div class="attic-grid open" id="attic-grid">
+        {attic.map(p => (
+          <div class="attic-card">
+            {p.url ? (
+              <a href={p.url} target="_blank" rel="noopener" class="attic-name">{p.name}</a>
+            ) : (
+              <span class="attic-name">{p.name}</span>
+            )}
+            <span class="attic-desc">{p.desc}</span>
+            <span class="tag">{p.lang}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .project-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+  }
+  .project-card:hover {
+    transform: translateY(-3px);
+    text-shadow: none;
+  }
+  .project-name {
+    font-size: 1rem;
+    color: var(--text-bright);
+    margin-bottom: 0.5rem;
+  }
+  .project-desc {
+    font-size: 0.8rem;
+    color: var(--text);
+    margin-bottom: 0.8rem;
+    line-height: 1.5;
+  }
+
+  .attic-section {
+    margin-top: 3rem;
+  }
+  .attic-header {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-family: var(--font);
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    padding: 0.5rem 0;
+  }
+  .attic-label {
+    color: var(--text-dim);
+  }
+
+  .attic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 0.8rem;
+    margin-top: 1rem;
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--border);
+  }
+
+  .attic-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.8rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    opacity: 0.7;
+    transition: opacity var(--transition);
+  }
+  .attic-card:hover {
+    opacity: 1;
+  }
+  .attic-name {
+    color: var(--text-bright);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  a.attic-name:hover {
+    color: var(--accent);
+  }
+  .attic-desc {
+    color: var(--text-dim);
+    font-size: 0.75rem;
+  }
+  .attic-card .tag {
+    align-self: flex-start;
+  }
+</style>
+
