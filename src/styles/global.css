@@ -105,6 +105,7 @@ code {
 
 section {
   padding: var(--section-pad) 2rem;
+  padding-bottom: calc(var(--section-pad) + 3rem);
   position: relative;
   min-height: 100vh;
   display: flex;
@@ -398,7 +399,7 @@ section {
   .grid-2 { grid-template-columns: 1fr; }
   .grid-3 { grid-template-columns: 1fr; }
   .section-run-btn { display: none; }
-  section { padding: var(--section-pad) 1rem; }
+  section { padding: var(--section-pad) 1rem; padding-bottom: calc(var(--section-pad) + 4rem); }
   .section-header { margin-bottom: 2rem; }
   .section-title { font-size: 1.5rem; }
 }
@@ -406,6 +407,6 @@ section {
 @media (max-width: 480px) {
   :root { --section-pad: 40px; }
   .container { padding: 0 0.8rem; }
-  section { padding: var(--section-pad) 0.8rem; min-height: auto; }
+  section { padding: var(--section-pad) 0.8rem; padding-bottom: calc(var(--section-pad) + 4.5rem); min-height: auto; }
   .section-title { font-size: 1.3rem; }
 }

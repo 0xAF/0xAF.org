@@ -16,9 +16,11 @@ const ascii = `  _____       ________     _____      ______     _____       ____
     <h1 class="hero-title glitch" data-text="[0xAF]">[0xAF]</h1>
     <p class="hero-subtitle">Stanislav Lechev</p>
     <div class="hero-typed-wrap">
-      <span class="hero-prompt">af@0xAF.org:~$</span>
-      <span class="hero-typed" id="hero-typed"></span>
-      <span class="hero-cursor cursor-blink">█</span>
+      <div class="hero-typed-inner">
+        <span class="hero-prompt">af@0xAF.org:~$</span>
+        <span class="hero-typed" id="hero-typed"></span>
+        <span class="hero-cursor cursor-blink">█</span>
+      </div>
     </div>
     <div class="hero-cta">
       <a href="#terminal" class="btn">Explore Terminal</a>
@@ -94,17 +96,27 @@ const ascii = `  _____       ________     _____      ______     _____       ____
     font-size: clamp(0.8rem, 1.5vw, 1rem);
     margin-bottom: 3rem;
     color: var(--text);
+    display: flex;
+    justify-content: center;
+    text-align: left;
+  }
+  .hero-typed-inner {
+    display: flex;
+    width: 48ch;
   }
   .hero-prompt {
     color: var(--accent2);
     margin-right: 0.5rem;
+    flex-shrink: 0;
   }
   .hero-typed {
     color: var(--text-bright);
+    white-space: nowrap;
   }
   .hero-cursor {
     color: var(--accent);
     font-weight: 700;
+    flex-shrink: 0;
   }
 
   .hero-cta {
@@ -116,9 +128,9 @@ const ascii = `  _____       ________     _____      ______     _____       ____
 
   .hero-scroll {
     position: absolute;
-    bottom: 2rem;
-    left: 50%;
-    transform: translateX(-50%);
+    bottom: 4rem;
+    left: 0;
+    right: 0;
     z-index: 3;
     display: flex;
     flex-direction: column;
